@@ -43,10 +43,10 @@ const downloadGroups: DownloadGroup[] = [
 		]
 	},
 	{
-		title: 'mobile_wallets',
+		title: 'mobile_desktop_wallets',
 		links: [
 			{
-				url: 'https://coinomi.com/',
+				url: 'https://new.coinomi.com/en/downloads/',
 				label: 'Coinomi',
 				alt: 'Coinomi logo',
 				img: '/images/downloads/coinomi.png',
@@ -60,7 +60,7 @@ const downloadGroups: DownloadGroup[] = [
 		subtitle: 'dex_text',
 		links: [
 			{
-				url: 'https://komodoplatform.com/en/downloads/',
+				url: 'https://gleec.com/komodo/downloads/',
 				label: 'Komodo Wallet',
 				alt: 'Komodo Wallet logo',
 				img: '/images/exchanges/komodo-wallet-light.svg',

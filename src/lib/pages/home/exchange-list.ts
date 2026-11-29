@@ -6,7 +6,7 @@ export default [
 	// },
 	{
 		name: 'Komodo Wallet',
-		url: 'https://komodoplatform.com/en/downloads/',
+		url: 'https://gleec.com/komodo/downloads/',
 		image: '/images/exchanges/komodo-wallet-light.svg'
 	},
 	{
