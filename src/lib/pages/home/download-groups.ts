@@ -20,7 +20,7 @@ const downloadGroups: DownloadGroup[] = [
 		links: [
 			{
 				url: 'https://blackcoinmore.org',
-				label: 'Blackcoin More v26.2.0',
+				label: 'Blackcoin More v28.4.1 / v26.2.1',
 				alt: 'Blackcoin More logo',
 				img: '/images/logo-more-bw-sm.png',
 				height: '100',
@@ -83,11 +83,11 @@ const downloadGroups: DownloadGroup[] = [
 		]
 	},
 	{
-		title: 'gitlab_source',
+		title: 'github_source',
 		links: [
 			{
-				url: 'https://gitlab.com/blackcoin/',
-				label: 'Blackcoin on GitLab'
+				url: 'https://github.com/CoinBlack',
+				label: 'Blackcoin on GitHub'
 			}
 		]
 	}
