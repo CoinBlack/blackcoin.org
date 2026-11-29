@@ -13,16 +13,12 @@ export default [
 				]
 			},
 			{
-				title: 'Michel van Kessel (Technical Lead)',
+				title: 'BlackcoinDev (Technical Lead)',
 				address: 'BB21eF5fEH3cvr1ApmWbzYA14L529DFjtJ',
 				links: [
 					{
-						url: 'https://blackcoinmore.org/',
-						link_content: 'Blackcoin More'
-					},
-					{
-						url: 'https://blackcoin.nl',
-						link_content: 'BlackcoinNL'
+						url: 'https://blackcoin.dev',
+						link_content: 'BlackcoinDev'
 					}
 				]
 			},
