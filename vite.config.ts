@@ -1,4 +1,6 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import type { UserConfig, Plugin } from 'vite';
 import { promises as fs } from 'fs';
 import path from 'path';
@@ -55,7 +57,37 @@ function webpPlugin(): Plugin {
 }
 
 const config: UserConfig = {
-	plugins: [sveltekit(), webpPlugin()]
+	plugins: [
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter({ precompress: false }),
+			alias: {
+				$lib: 'src/lib'
+			},
+			paths: {
+				base: (process.env.BASE_PATH ?? '') as '' | `/${string}`
+			},
+			csp: {
+				directives: {
+					'script-src-elem': [
+						'self',
+						'https://static.cloudflareinsights.com',
+						'sha256-L28lVkJa/bb8VtH7HuLeNQxNMQkE4sEIyD9a448xE1Q='
+					],
+					'object-src': ['none'],
+					'base-uri': ['self']
+				}
+			},
+			prerender: {
+				handleHttpError: ({ path, message }) => {
+					// Suppress 404s for missing .webp files — browser falls back to original format
+					if (path.endsWith('.webp')) return;
+					throw new Error(message);
+				}
+			}
+		}),
+		webpPlugin()
+	]
 };
 
 export default config;
