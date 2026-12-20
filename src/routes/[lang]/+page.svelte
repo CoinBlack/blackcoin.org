@@ -18,7 +18,7 @@
 	<title>Blackcoin – Pure Proof of Stake Since 2014</title>
 	<meta
 		name="description"
-		content="Blackcoin (BLK) is a decentralised digital currency with near-instant transaction speeds and negligible fees, built on Proof of Stake 3.1 (PoSV3). Running since 2014."
+		content="Blackcoin (BLK) is a decentralised digital currency with near-instant transaction speeds and negligible fees, built on Proof of Stake 3.2 (PoSV3). Running since 2014."
 	/>
 	<meta name="lang" content={lang} />
 </svelte:head>

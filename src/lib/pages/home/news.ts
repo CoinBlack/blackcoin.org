@@ -8,9 +8,30 @@ export default [
 	// },
 	{
 		url: 'https://blackcoinmore.org',
-		date: 'November 27, 2026',
+		date: 'December 20, 2026',
 		news: {
-			en: 'Blackcoin More <strong>v28.4.1</strong> &amp; <strong>v26.2.1</strong> (PoS v3.2 Hardfork) released.<br><strong>MANDATORY UPDATE: UPGRADE BEFORE NOVEMBER 30, 2026 13:00 UTC</strong>'
+			en: 'Blackcoin More <strong>v28.4.2</strong> &amp; <strong>v26.2.2</strong> released.<br><strong>PROTOCOL V3.2 ACTIVE — UPGRADE OLDER NODES IMMEDIATELY</strong>'
+		}
+	},
+	{
+		url: 'https://blog.blackcoin.nl/important-warning-about-qq-fork/',
+		date: 'December 20, 2026',
+		news: {
+			en: '<strong>SECURITY ADVISORY:</strong> “Blackcoin Core 30.1.x” / “Quantum Quasar” is <strong>NOT</strong> official — beware unofficial “mandatory update” requests.'
+		}
+	},
+	{
+		url: 'https://blog.blackcoin.nl/stuck-on-the-wrong-chain-how-to-fix-your-blackcoin-more-node/',
+		date: 'December 11, 2026',
+		news: {
+			en: 'Stuck on the wrong chain after Protocol V3.2? Read the step-by-step recovery guide for Blackcoin More nodes.'
+		}
+	},
+	{
+		url: 'https://blog.blackcoin.nl/blackcoin-more-pre-v3-2-fee-double-counting-bug-mainnet-incident-report/',
+		date: 'November 30, 2026',
+		news: {
+			en: 'Protocol V3.2 activated on mainnet — read the pre-V3.2 fee double-counting bug incident report.'
 		}
 	},
 	{
@@ -21,24 +42,10 @@ export default [
 		}
 	},
 	{
-		url: 'https://blackcoinmore.org',
-		date: 'December 18, 2024',
-		news: {
-			en: 'Blackcoin More v26.2.0 released.<br><strong>MANDATORY UPDATE: UPGRADE BY JUNE 20, 2025</strong>'
-		}
-	},
-	{
 		url: 'https://github.com/CoinBlack/electrum-blk/releases/tag/v4.5.8',
-		date: 'July 7, 2024',
+		date: 'February 7, 2025',
 		news: {
 			en: 'The latest version of lightweight Electrum-BLK wallet <strong>v4.5.8</strong> released.'
-		}
-	},
-	{
-		url: 'https://github.com/CoinBlack/electrum-blk/releases/tag/v4.5.5',
-		date: 'July 7, 2024',
-		news: {
-			en: 'The latest version of lightweight Electrum-BLK wallet <strong>v4.5.5</strong> released.'
 		}
 	}
 ];
