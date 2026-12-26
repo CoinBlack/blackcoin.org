@@ -14,7 +14,6 @@
 		name="description"
 		content="Support Blackcoin development, outreach, and community members by donating BLK, BTC, ETH, or LTC to the addresses listed here."
 	/>
-	<link rel="preload" href="/js/qrcode.min.js" as="script" />
 </svelte:head>
 
 <div id="home"></div>
