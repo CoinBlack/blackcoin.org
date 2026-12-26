@@ -8,9 +8,27 @@
 	let { lang } = $props();
 	let y = $state(0);
 	let open = $state(false);
+	/** @type {string | null} */
+	let activeMenu = $state(null);
+	/** @type {HTMLElement | null} */
+	let navEl = $state(null);
 
 	const openClose = () => {
+		activeMenu = null;
 		if (y === 0) y = 1;
+	};
+
+	const handleKeydown = (e) => {
+		if (e.key === 'Escape') {
+			activeMenu = null;
+			open = false;
+		}
+	};
+
+	const handleDocumentClick = (e) => {
+		if (activeMenu && navEl && !navEl.contains(e.target)) {
+			activeMenu = null;
+		}
 	};
 
 	$effect(() => {
@@ -21,20 +39,35 @@
 	});
 </script>
 
-<svelte:window bind:scrollY={y} />
+<svelte:window bind:scrollY={y} onkeydown={handleKeydown} />
+<svelte:document onclick={handleDocumentClick} />
 
 {#if open}
-	<div class="backdrop" onclick={() => (open = false)} aria-hidden="true"></div>
+	<div
+		class="backdrop"
+		onclick={() => {
+			open = false;
+			activeMenu = null;
+		}}
+		aria-hidden="true"
+	></div>
 {/if}
 
-<nav id="navbar">
+<nav id="navbar" bind:this={navEl}>
 	<div
 		class="bar"
 		style={y !== 0
 			? `background-image: linear-gradient(var(--nav-bg-start), var(--nav-bg-mid), var(--nav-bg-end), var(--nav-bg-end), transparent);`
 			: 'background: transparent'}
 	>
-		<a id="nav-logo" href="/{i18n(navI18n, 'locale', lang)}/">
+		<a
+			id="nav-logo"
+			href="/{i18n(navI18n, 'locale', lang)}/"
+			onclick={() => {
+				activeMenu = null;
+				open = false;
+			}}
+		>
 			<picture>
 				<source srcset="/images/blkb.webp" type="image/webp" />
 				<source srcset="/images/blkb.png" type="image/png" />
@@ -43,14 +76,14 @@
 		</a>
 
 		{#if open}
-			<MenuItems {lang} bind:y bind:open />
+			<MenuItems {lang} bind:y bind:open bind:activeMenu />
 		{/if}
 		<div class="show-on-desktop">
-			<MenuItems {lang} bind:y {open} />
+			<MenuItems {lang} bind:y {open} bind:activeMenu />
 		</div>
 
 		<div class="btns">
-			<LangSelect {lang} bind:y />
+			<LangSelect {lang} bind:y bind:activeMenu />
 			<div id="burger">
 				<Hamburger onclick={() => openClose()} bind:open />
 			</div>

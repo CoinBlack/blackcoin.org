@@ -4,23 +4,23 @@
 	import SELECT_LANGUAGE from './lang-select.i18n';
 	import HiddenLinks from './hidden-links.svelte';
 
-	let { lang, y = $bindable(0) } = $props();
-	let menuOpen = $state(false);
+	let { lang, y = $bindable(0), activeMenu = $bindable(null) } = $props();
+	let menuOpen = $derived(activeMenu === 'lang');
 
 	const openClose = () => {
-		menuOpen = !menuOpen;
+		activeMenu = activeMenu === 'lang' ? null : 'lang';
 		if (y === 0) y = 1;
 	};
 </script>
 
 <div id="lang-select">
-	<button id="menuOpener" onclick={() => openClose()}
+	<button type="button" id="menuOpener" aria-expanded={menuOpen} onclick={openClose}
 		>{SELECT_LANGUAGE[lang] || SELECT_LANGUAGE['en']}</button
 	>
 	<ul id="menu-locale" class:open={menuOpen}>
 		{#each locales as locale (locale.code)}
 			<li>
-				<a onclick={() => (menuOpen = false)} href="/{locale.code}" hreflang={locale.code}
+				<a onclick={() => (activeMenu = null)} href="/{locale.code}" hreflang={locale.code}
 					>{locale.label}</a
 				>
 			</li>
@@ -122,19 +122,17 @@
 		}
 
 		#menu-locale {
-			display: flex;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(8.5rem, 1fr));
+			gap: 0.125rem 0.25rem;
 			width: max-content;
-			min-width: 10rem;
+			max-height: 85vh;
 			top: calc(100% + 0.5rem);
-			flex-direction: column;
-			flex-wrap: nowrap;
-			justify-content: flex-start;
-			align-content: flex-start;
 			background-color: var(--surface);
 			border: 1px solid var(--glass-border);
 			border-radius: 6px;
 			box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-			padding: 0.25rem;
+			padding: 0.35rem;
 			opacity: 0;
 			pointer-events: none;
 			transform: scale(0.95) translateY(-4px);

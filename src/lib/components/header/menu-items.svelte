@@ -3,9 +3,9 @@
 	import navI18n from './nav.i18n';
 	import exchangeList from '$lib/pages/home/exchange-list';
 
-	let { lang, open = $bindable(false), y = $bindable(0) } = $props();
-	let links = $state(false);
-	let ticker = $state(false);
+	let { lang, open = $bindable(false), y = $bindable(0), activeMenu = $bindable(null) } = $props();
+	let links = $derived(activeMenu === 'links');
+	let ticker = $derived(activeMenu === 'markets');
 
 	const marketArr = [
 		{ name: 'CoinMarketCap', url: 'https://coinmarketcap.com/currencies/blackcoin/#charts' },
@@ -35,30 +35,40 @@
 		}
 	]);
 
-	const openClose = () => {
-		links = !links;
+	const toggleLinks = () => {
+		activeMenu = activeMenu === 'links' ? null : 'links';
 		if (y === 0) y = 1;
+	};
+
+	const toggleMarkets = () => {
+		activeMenu = activeMenu === 'markets' ? null : 'markets';
+		if (y === 0) y = 1;
+	};
+
+	const closeAll = () => {
+		activeMenu = null;
+		if (open) open = false;
 	};
 </script>
 
 <ul id="main-menu">
 	<li>
-		<a onclick={() => (open = !open)} href="/{i18n(navI18n, 'locale', lang)}/#about">
+		<a onclick={closeAll} href="/{i18n(navI18n, 'locale', lang)}/#about">
 			{i18n(navI18n, 'about', lang)}
 		</a>
 	</li>
 	<li>
-		<a onclick={() => (open = !open)} href="/{i18n(navI18n, 'locale', lang)}/#downloads">
+		<a onclick={closeAll} href="/{i18n(navI18n, 'locale', lang)}/#downloads">
 			{i18n(navI18n, 'download', lang)}
 		</a>
 	</li>
 	<li>
-		<a onclick={() => (open = !open)} href="/{i18n(navI18n, 'locale', lang)}/ecosystem">
+		<a onclick={closeAll} href="/{i18n(navI18n, 'locale', lang)}/ecosystem">
 			{i18n(navI18n, 'ecosystem', lang)}
 		</a>
 	</li>
 	<li id="faq">
-		<a onclick={() => (open = !open)} href="/{i18n(navI18n, 'locale', lang)}/faq">
+		<a onclick={closeAll} href="/{i18n(navI18n, 'locale', lang)}/faq">
 			<span>
 				{i18n(navI18n, 'faq', lang)}
 			</span>
@@ -66,18 +76,15 @@
 	</li>
 
 	<li id="linksBtn">
-		<button
-			class="links-trigger"
-			onclick={() => openClose()}
-			onkeydown={(e) => e.key === 'Enter' && openClose()}
-		>
+		<button type="button" class="links-trigger" aria-expanded={links} onclick={toggleLinks}>
 			{i18n(navI18n, 'links', lang)}
 		</button>
 		<ul id="links" class:open={links}>
-			<button class="x" onclick={() => (links = false)} aria-label="Close menu"></button>
+			<button type="button" class="x" onclick={() => (activeMenu = null)} aria-label="Close menu"
+			></button>
 			{#each linkArr as l (l.url)}
 				<li>
-					<a target="_blank" rel="noopener noreferrer" href={l.url} onclick={() => (open = !open)}>
+					<a target="_blank" rel="noopener noreferrer" href={l.url} onclick={closeAll}>
 						{l.title}
 					</a>
 				</li>
@@ -86,24 +93,16 @@
 	</li>
 
 	<li id="tickerBtn">
-		<button
-			class="links-trigger"
-			onclick={() => (ticker = !ticker)}
-			onkeydown={(e) => e.key === 'Enter' && (ticker = !ticker)}
-		>
+		<button type="button" class="links-trigger" aria-expanded={ticker} onclick={toggleMarkets}>
 			{i18n(navI18n, 'markets', lang)}
 		</button>
 		<div id="ticker-panel" class:open={ticker}>
-			<button class="x" onclick={() => (ticker = false)}>X</button>
-			<ul id="market-links">
+			<button type="button" class="x" onclick={() => (activeMenu = null)} aria-label="Close menu"
+			></button>
+			<ul class="market-links">
 				{#each marketArr as m (m.url)}
 					<li>
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href={m.url}
-							onclick={() => (ticker = false)}
-						>
+						<a target="_blank" rel="noopener noreferrer" href={m.url} onclick={closeAll}>
 							{m.name}
 						</a>
 					</li>
@@ -118,15 +117,10 @@
 				></iframe>
 			{/if}
 			<hr />
-			<ul id="market-links">
+			<ul class="market-links">
 				{#each exchangeList as e (e.url)}
 					<li>
-						<a
-							target="_blank"
-							rel="noopener noreferrer"
-							href={e.url}
-							onclick={() => (ticker = false)}
-						>
+						<a target="_blank" rel="noopener noreferrer" href={e.url} onclick={closeAll}>
 							{e.name}
 						</a>
 					</li>
@@ -207,7 +201,7 @@
 		display: flex;
 	}
 
-	#market-links {
+	.market-links {
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -218,7 +212,7 @@
 		line-height: 1.5rem;
 	}
 
-	#market-links li a {
+	.market-links li a {
 		display: block;
 		padding: 0.5rem 0.75rem;
 		border-radius: 4px;
@@ -359,10 +353,15 @@
 		}
 
 		#ticker-panel {
+			display: flex;
 			position: absolute;
 			top: calc(100% + 0.5rem);
 			right: 0;
+			left: auto;
+			bottom: auto;
 			min-width: 350px;
+			align-items: stretch;
+			justify-content: flex-start;
 			background-color: var(--surface);
 			border: 1px solid var(--glass-border);
 			border-radius: 6px;
@@ -383,7 +382,14 @@
 			transform: scale(1) translateY(0);
 		}
 
-		#market-links li a {
+		#ticker-panel hr {
+			width: 100%;
+			margin: 0.4rem 0;
+			border: 0;
+			border-top: 1px solid var(--glass-border);
+		}
+
+		.market-links li a {
 			text-align: left;
 		}
 
