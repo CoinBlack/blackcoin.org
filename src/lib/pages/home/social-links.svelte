@@ -22,7 +22,13 @@
 			{#each [0, 1, 2, 3] as seg (seg)}
 				<div class="segment" aria-hidden={seg !== 0 ? 'true' : undefined}>
 					{#each socialLinks as l (l.url)}
-						<a href={l.url} class="link-item" target="_blank" rel="noopener noreferrer">
+						<a
+							href={l.url}
+							class="link-item"
+							target="_blank"
+							rel="noopener noreferrer"
+							tabindex={seg !== 0 ? -1 : undefined}
+						>
 							<span class="icon-orb">
 								<img src={l.img} alt="" width="13" height="13" loading="lazy" />
 							</span>

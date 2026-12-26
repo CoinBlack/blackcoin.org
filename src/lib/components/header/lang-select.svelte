@@ -20,11 +20,8 @@
 	<ul id="menu-locale" class:open={menuOpen}>
 		{#each locales as locale (locale.code)}
 			<li>
-				<a
-					onclick={() => (menuOpen = false)}
-					href="/{locale.code}"
-					rel="/{locale.code} {lang}"
-					hreflang={locale.code}>{locale.label}</a
+				<a onclick={() => (menuOpen = false)} href="/{locale.code}" hreflang={locale.code}
+					>{locale.label}</a
 				>
 			</li>
 		{/each}

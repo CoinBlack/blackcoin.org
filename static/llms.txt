@@ -1,0 +1,40 @@
+# Blackcoin
+
+> Blackcoin (BLK) is a decentralised, eco-friendly cryptocurrency built on pure Proof of Stake 3.2 (PoSV3), operating continuously since 2014 with near-instant transaction speeds and negligible fees.
+
+## Site Pages
+
+- [Home](https://blackcoin.org/): Protocol overview, Proof of Stake 3.2 highlights, exchanges, official wallets, and community links (available in 22 languages).
+- [FAQ](https://blackcoin.org/faq): Frequently asked questions on Proof of Stake, staking rewards, wallets, and transactions.
+- [Ecosystem](https://blackcoin.org/ecosystem): Community projects, development initiatives, and donation addresses.
+
+## Official Wallets & Downloads
+
+Only download official wallets from official Blackcoin channels.
+
+- [Blackcoin More Wallet](https://blackcoinmore.org/): Official full-node desktop & Docker wallet (v28.4.2 / v26.2.2) maintained by the Blackcoin community.
+- [Electrum-BLK](https://github.com/CoinBlack/electrum-blk/releases/tag/v4.5.8): Official lightweight SPV desktop wallet.
+- [Coinomi](https://new.coinomi.com/en/downloads/): Multi-asset mobile and desktop wallet supporting BLK.
+- [Komodo Wallet](https://gleec.com/komodo/downloads/): Non-custodial wallet and atomic-swap DEX supporting BLK.
+- [BlackHalo](https://blackhalo.info/): Smart-contract and double-deposit escrow wallet.
+- [Official GitHub Repositories](https://github.com/CoinBlack): Official Blackcoin source code and releases.
+
+## Whitepapers & Documentation
+
+- [Blackcoin Proof of Stake Protocol v2 Whitepaper (English PDF)](https://blackcoin.org/pdf/blackcoin-pos-protocol-v2-whitepaper.pdf): Original PoS v2 technical paper by Pavel Vasin.
+- [Blackcoin Proof of Stake Protocol v2 Whitepaper (Chinese PDF)](https://blackcoin.org/pdf/blackcoin-pos-protocol-v2-whitepaper-cn.pdf): Chinese translation of the PoS v2 whitepaper.
+- [Business Integration Guide (PDF)](https://blackcoin.org/pdf/Step-By-Step-Instructions-for-Online-Businesses-_BLK.pdf): Step-by-step guide for accepting BLK online.
+- [Blackcoin News Archive (PDF)](https://blackcoin.org/pdf/blackcoin-news-archive.pdf): Historical community archive.
+
+## Official Community & Channels
+
+- [BlackcoinNL (Development & Community)](https://blackcoin.nl/): Development blog, technical advisories, and community news.
+- [Discord](https://discord.blackcoin.nl/): Primary community and technical support server.
+- [Telegram](https://t.me/blackcoin): Official Blackcoin Telegram group.
+- [Telegram (BlackcoinNL)](https://t.me/blackcoinNL): Development and community Telegram channel.
+- [X (@BlackcoinOrg)](https://x.com/BlackcoinOrg): Official X account.
+- [X (@BlackcoinNL)](https://x.com/BlackcoinNL): Development and community X account.
+- [Reddit (r/blackcoin)](https://www.reddit.com/r/blackcoin): Official subreddit.
+- [Bitcointalk](https://bitcointalk.org/index.php?topic=3017838.new#new): Official community forum thread.
+- [Keybase](https://keybase.io/team/blackcoin): Blackcoin team on Keybase.
+- [Facebook](https://facebook.com/BlackcoinOrg): Official Facebook page.
