@@ -143,6 +143,7 @@
 		}
 
 		#menu-locale.open {
+			display: grid;
 			opacity: 1;
 			pointer-events: auto;
 			transform: scale(1) translateY(0);
@@ -156,6 +157,8 @@
 			font-size: 1rem;
 			text-align: left;
 			border-radius: 4px;
+			padding: 0.5rem 0.75rem;
+			background-color: transparent;
 		}
 
 		#menuOpener {
